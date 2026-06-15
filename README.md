@@ -69,6 +69,14 @@ Swagger UI: `http://localhost:8080/swagger-ui.html`
 
 ### Using a real LLM
 
+**Gemini (free tier — recommended):**
+```bash
+export LLM_PROVIDER=gemini
+export GEMINI_API_KEY=your-key-from-aistudio.google.com
+mvn spring-boot:run
+```
+
+**Anthropic Claude:**
 ```bash
 export LLM_PROVIDER=anthropic
 export ANTHROPIC_API_KEY=sk-ant-...

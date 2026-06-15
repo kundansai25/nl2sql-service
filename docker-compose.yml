@@ -4,8 +4,9 @@ services:
     ports:
       - "8080:8080"
     environment:
-      # Switch to "anthropic" and set ANTHROPIC_API_KEY to use a real LLM.
+      # Set provider to "gemini" or "anthropic" and supply the matching key.
       LLM_PROVIDER: ${LLM_PROVIDER:-stub}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       # Uncomment to point at the Postgres service below instead of in-memory H2.
       # DB_URL: jdbc:postgresql://db:5432/nl2sql
