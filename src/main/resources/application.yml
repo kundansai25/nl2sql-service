@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: nl2sql-service
+  datasource:
+    # Defaults to an in-memory H2 database seeded with a sample e-commerce schema.
+    # Override with a PostgreSQL URL to point at a real database.
+    url: ${DB_URL:jdbc:h2:mem:nl2sql;DB_CLOSE_DELAY=-1;DATABASE_TO_UPPER=false}
+    username: ${DB_USERNAME:sa}
+    password: ${DB_PASSWORD:}
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      data-locations: classpath:data.sql
+
+server:
+  port: ${PORT:8080}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+nl2sql:
+  # provider: stub (offline, default) | anthropic
+  llm:
+    provider: ${LLM_PROVIDER:stub}
+    anthropic:
+      api-key: ${ANTHROPIC_API_KEY:}
+      model: ${ANTHROPIC_MODEL:claude-sonnet-4-6}
+  # Hard cap on rows returned to the client.
+  max-rows: 200
